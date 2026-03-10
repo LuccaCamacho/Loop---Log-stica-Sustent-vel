@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLoop - Logística Sustentável</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2D6A4F;
+            --primary-light: #40916C;
+            --secondary: #74C69D;
+            --accent: #D8F3DC;
+            --dark: #1B4332;
+            --light: #F1F8F6;
+            --warning: #E9C46A;
+            --danger: #E76F51;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        /* Animações */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        /* Splash Screen */
+        #splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .splash-logo {
+            width: 120px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .splash-text {
+            color: var(--white);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .splash-tagline {
+            color: var(--secondary);
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: var(--secondary);
+            border-radius: 2px;
+            animation: loading 2s ease-out forwards;
+        }
+        
+        @keyframes loading {
+            to { width: 100%; }
+        }
+        
+        /* Container Principal */
+        .app-container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: var(--light);
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            padding: 20px;
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-small {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 20px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .notification-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .notification-btn:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: var(--danger);
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .user-welcome {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .user-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        
+        /* Cards de Impacto */
+        .impact-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 20px;
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .impact-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .impact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .impact-card.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+        
+        .impact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .impact-card.primary .impact-icon {
+            background: rgba(255,255,255,0.2);
+            color: var(--white);
+        }
+        
+        .impact-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .impact-label {
+            font-size: 12px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+        
+        /* Seção de Ações */
+        .section {
+            padding: 20px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .see-all {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s;
+        }
+        
+        .see-all:hover {
+            gap: 10px;
+        }
+        
+        /* Botão Principal */
+        .main-action {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            border-radius: 25px;
+            padding: 25px;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-action::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+        
+        .main-action:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(45, 106, 79, 0.3);
+        }
+        
+        .main-action-content h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .main-action-content p {
+            font-size: 13px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .main-action-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Grid de Serviços */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .service-item {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            background: var(--accent);
+        }
+        
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 22px;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .service-item:hover .service-icon {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+        
+        .service-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        /* Histórico */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .history-item {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .history-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        
+        .history-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        
+        .history-icon.delivered {
+            background: #D4EDDA;
+            color: #155724;
+        }
+        
+        .history-icon.pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+        
+        .history-info {
+            flex: 1;
+        }
+        
+        .history-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+        
+        .history-date {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .history-points {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 16px;
+        }
+        
+        .history-points.negative {
+            color: var(--danger);
+        }
+        
+        /* Navegação Inferior */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 414px;
+            background: var(--white);
+            padding: 15px 25px 25px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+            border-radius: 30px 30px 0 0;
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #999;
+            text-decoration: none;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+        }
+        
+        .nav-item:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .nav-icon {
+            font-size: 22px;
+            transition: transform 0.3s;
+        }
+        
+        .nav-item:hover .nav-icon {
+            transform: scale(1.2);
+        }
+        
+        .nav-label {
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .nav-item.active .nav-label {
+            font-weight: 600;
+        }
+        
+        /* Modal de Agendamento */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: flex-end;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 414px;
+            border-radius: 30px 30px 0 0;
+            padding: 30px;
+            animation: slideUp 0.4s ease-out;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            background: var(--light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-close:hover {
+            background: var(--danger);
+            color: var(--white);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .form-input, .form-select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light);
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+            background: var(--light);
+        }
+        
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--white);
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .material-option {
+            padding: 15px;
+            border: 2px solid var(--light);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 13px;
+        }
+        
+        .material-option.selected {
+            border-color: var(--primary);
+            background: var(--accent);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .material-option:hover {
+            border-color: var(--primary-light);
+        }
+        
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(45, 106, 79, 0.3);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        /* Tela de Mapa */
+        .map-container {
+            height: 300px;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .map-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--primary);
+        }
+        
+        .map-pin {
+            font-size: 40px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .route-info {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .route-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .route-detail:last-child {
+            margin-bottom: 0;
+        }
+        
+        .route-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .route-dot::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 30px;
+            background: var(--light);
+        }
+        
+        .route-detail:last-child .route-dot::after {
+            display: none;
+        }
+        
+        .route-text {
+            flex: 1;
+        }
+        
+        .route-time {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Gamificação */
+        .level-card {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 20px;
+            padding: 25px;
+            color: var(--dark);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .level-card::before {
+            content: '★';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 120px;
+            opacity: 0.2;
+        }
+        
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .level-title {
+            font-size: 20px;
+            font-weight: 800;
+        }
+        
+        .level-badge {
+            background: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 75%;
+            background: var(--dark);
+            border-radius: 5px;
+            transition: width 1s ease-out;
+        }
+        
+        .level-info {
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* Recompensas */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .reward-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .reward-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .reward-card.locked {
+            opacity: 0.6;
+            filter: grayscale(1);
+        }
+        
+        .reward-image {
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 30px;
+        }
+        
+        .reward-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .reward-cost {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 414px) {
+            .app-container {
+                max-width: 100%;
+            }
+        }
+        
+        /* Esconder scrollbar mas manter funcionalidade */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        
+        /* Animações de entrada */
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        
+        /* Confete para sucesso */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            animation: confetti-fall 3s linear forwards;
+            z-index: 9999;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash">
+        <div class="splash-logo">
+            <i class="fas fa-recycle"></i>
+        </div>
+        <div class="splash-text">ECOLOOP</div>
+        <div class="splash-tagline">Logística que regenera o planeta</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container" id="app">
+        
+        <!-- Header -->
+        <header class="header animate-slide-up">
+            <div class="header-top">
+                <div class="logo-small">
+                    <div class="logo-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    EcoLoop
+                </div>
+                <div class="notification-btn" onclick="showNotification()">
+                    <i class="fas fa-bell"></i>
+                    <div class="notification-badge">3</div>
+                </div>
+            </div>
+            <div class="user-welcome">Bem-vindo de volta,</div>
+            <div class="user-name">João Silva 👋</div>
+        </header>
+
+        <!-- Cards de Impacto -->
+        <div class="impact-cards">
+            <div class="impact-card primary animate-slide-up delay-1" onclick="showDetails('co2')">
+                <div class="impact-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="impact-value">127 kg</div>
+                <div class="impact-label">CO₂ evitado</div>
+            </div>
+            <div class="impact-card animate-slide-up delay-2" onclick="showDetails('embalagens')">
+                <div class="impact-icon">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="impact-value">43</div>
+                <div class="impact-label">Embalagens reutilizadas</div>
+            </div>
+            <div class="impact-card animate-slide-up delay-3" onclick="showDetails('pontos')">
+                <div class="impact-icon">
+                    <i class="fas fa-coins"></i>
+                </div>
+                <div class="impact-value">2.450</div>
+                <div class="impact-label">Créditos verdes</div>
+            </div>
+            <div class="impact-card animate-slide-up delay-4" onclick="showDetails('arvores')">
+                <div class="impact-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <div class="impact-value">8</div>
+                <div class="impact-label">Árvores equivalentes</div>
+            </div>
+        </div>
+
+        <!-- Ação Principal -->
+        <div class="section">
+            <div class="main-action" onclick="openScheduleModal()">
+                <div class="main-action-content">
+                    <h3>Agendar Coleta</h3>
+                    <p>Programar retirada de embalagens</p>
+                </div>
+                <div class="main-action-icon">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </div>
+
+            <!-- Serviços -->
+            <div class="section-header">
+                <h2 class="section-title">Serviços</h2>
+                <div class="see-all">
+                    Ver todos <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-item" onclick="showService('rastrear')">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="service-name">Rastrear</div>
+                </div>
+                <div class="service-item" onclick="showService('historico')">
+                    <div class="service-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="service-name">Histórico</div>
+                </div>
+                <div class="service-item" onclick="showService('recompensas')">
+                    <div class="service-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="service-name">Recompensas</div>
+                </div>
+                <div class="service-item" onclick="showService('parceiros')">
+                    <div class="service-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="service-name">Parceiros</div>
+                </div>
+                <div class="service-item" onclick="showService('educacao')">
+                    <div class="service-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="service-name">Educação</div>
+                </div>
+                <div class="service-item" onclick="showService('suporte')">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="service-name">Suporte</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nível e Gamificação -->
+        <div class="section">
+            <div class="level-card animate-slide-up">
+                <div class="level-header">
+                    <div class="level-title">Guardião Verde 🌿</div>
+                    <div class="level-badge">Nível 3</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="level-info">Faltam 550 pontos para o próximo nível</div>
+            </div>
+        </div>
+
+        <!-- Recompensas Disponíveis -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">Recompensas</h2>
+                <div class="see-all">
+                    Loja completa <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="rewards-grid">
+                <div class="reward-card" onclick="redeemReward('desconto')">
+                    <div class="reward-image">🎫</div>
+                    <div class="reward-name">R$ 20 OFF Mercado Livre</div>
+                    <div class="reward-cost">1.000 pts</div>
+                </div>
+                <div class="reward-card" onclick="redeemReward('arvore')">
+                    <div class="reward-image">🌳</div>
+                    <div class="reward-name">Plante uma Árvore</div>
+                    <div class="reward-cost">2.000 pts</div>
+                </div>
+                <div class="reward-card locked">
+                    <div class="reward-image">🔒</div>
+                    <div class="reward-name">EcoBag Exclusiva</div>
+                    <div class="reward-cost">3.500 pts</div>
+                </div>
+                <div class="reward-card locked">
+                    <div class="reward-image">🔒</div>
+                    <div class="reward-name">Desconto Uber</div>
+                    <div class="reward-cost">5.000 pts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Histórico -->
+        <div class="section" style="margin-bottom: 100px;">
+            <div class="section-header">
+                <h2 class="section-title">Atividades Recentes</h2>
+                <div class="see-all">
+                    Ver tudo <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+            
+            <div class="history-list">
+                <div class="history-item animate-slide-up">
+                    <div class="history-icon delivered">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="history-info">
+                        <div class="history-title">Coleta realizada - Av. Paulista</div>
+                        <div class="history-date">Hoje, 14:30 • 5 caixas</div>
+                    </div>
+                    <div class="history-points">+250 pts</div>
+                </div>
+                
+                <div class="history-item animate-slide-up delay-1">
+                    <div class="history-icon delivered">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="history-info">
+                        <div class="history-title">Embalagens reaproveitadas</div>
+                        <div class="history-date">Ontem, 09:15 • 12 unidades</div>
+                    </div>
+                    <div class="history-points">+180 pts</div>
+                </div>
+                
+                <div class="history-item animate-slide-up delay-2">
+                    <div class="history-icon pending">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="history-info">
+                        <div class="history-title">Resgate em processamento</div>
+                        <div class="history-date">Aguardando aprovação</div>
+                    </div>
+                    <div class="history-points negative">-1.000 pts</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegação Inferior -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="setActiveNav(this)">
+                <i class="fas fa-home nav-icon"></i>
+                <span class="nav-label">Início</span>
+            </a>
+            <a href="#" class="nav-item" onclick="setActiveNav(this); showMap()">
+                <i class="fas fa-map nav-icon"></i>
+                <span class="nav-label">Mapa</span>
+            </a>
+            <a href="#" class="nav-item" onclick="setActiveNav(this); openScheduleModal()">
+                <div style="background: var(--primary); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: -20px; box-shadow: 0 5px 15px rgba(45, 106, 79, 0.4);">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </a>
+            <a href="#" class="nav-item" onclick="setActiveNav(this); showRewards()">
+                <i class="fas fa-trophy nav-icon"></i>
+                <span class="nav-label">Conquistas</span>
+            </a>
+            <a href="#" class="nav-item" onclick="setActiveNav(this); showProfile()">
+                <i class="fas fa-user nav-icon"></i>
+                <span class="nav-label">Perfil</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Modal de Agendamento -->
+    <div class="modal" id="scheduleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Agendar Coleta</h3>
+                <div class="modal-close" onclick="closeScheduleModal()">
+                    <i class="fas fa-times"></i>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-overlay">
+                    <i class="fas fa-map-marker-alt map-pin"></i>
+                    <p style="margin-top: 10px; font-weight: 600;">Sua localização</p>
+                    <p style="font-size: 12px; opacity: 0.8;">Av. Paulista, 1000 - São Paulo</p>
+                </div>
+            </div>
+            
+            <form onsubmit="submitSchedule(event)">
+                <div class="form-group">
+                    <label class="form-label">Tipo de Material</label>
+                    <div class="materials-grid">
+                        <div class="material-option selected" onclick="selectMaterial(this)">
+                            <i class="fas fa-box" style="display: block; margin-bottom: 5px; font-size: 20px;"></i>
+                            Caixas de Papelão
+                        </div>
+                        <div class="material-option" onclick="selectMaterial(this)">
+                            <i class="fas fa-shopping-bag" style="display: block; margin-bottom: 5px; font-size: 20px;"></i>
+                            Sacolas Plásticas
+                        </div>
+                        <div class="material-option" onclick="selectMaterial(this)">
+                            <i class="fas fa-envelope" style="display: block; margin-bottom: 5px; font-size: 20px;"></i>
+                            Envelopes
+                        </div>
+                        <div class="material-option" onclick="selectMaterial(this)">
+                            <i class="fas fa-wine-bottle" style="display: block; margin-bottom: 5px; font-size: 20px;"></i>
+                            Plástico Bolha
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Quantidade Estimada</label>
+                    <select class="form-select">
+                        <option>1-5 unidades</option>
+                        <option>6-10 unidades</option>
+                        <option>11-20 unidades</option>
+                        <option>Mais de 20 unidades</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Data e Horário</label>
+                    <input type="datetime-local" class="form-input" value="2026-03-12T10:00">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Instruções Especiais (opcional)</label>
+                    <input type="text" class="form-input" placeholder="Ex: Prédio com portaria 24h">
+                </div>
+                
+                <div style="background: var(--accent); padding: 15px; border-radius: 15px; margin-bottom: 20px;">
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--primary);">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Você ganhará aproximadamente <strong>+150 pontos</strong> por esta coleta!</span>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-calendar-check"></i>
+                    Confirmar Agendamento
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Splash Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('splash').style.opacity = '0';
+                setTimeout(function() {
+                    document.getElementById('splash').style.display = 'none';
+                    document.getElementById('app').style.display = 'block';
+                    document.getElementById('app').classList.add('animate-fade-in');
+                }, 500);
+            }, 2500);
+        });
+        
+        // Navegação Ativa
+        function setActiveNav(element) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+        
+        // Modal
+        function openScheduleModal() {
+            document.getElementById('scheduleModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeScheduleModal() {
+            document.getElementById('scheduleModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Seleção de Material
+        function selectMaterial(element) {
+            document.querySelectorAll('.material-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+        
+        // Submit do Formulário
+        function submitSchedule(event) {
+            event.preventDefault();
+            closeScheduleModal();
+            createConfetti();
+            
+            setTimeout(() => {
+                alert('✅ Coleta agendada com sucesso!\n\n📅 Data: 12/03/2026 às 10:00\n📍 Local: Av. Paulista, 1000\n♻️ Material: Caixas de Papelão\n💚 Pontos estimados: +150\n\nNosso coletor chegará no horário agendado. Obrigado por contribuir com o planeta! 🌍');
+            }, 300);
+        }
+        
+        // Confetti Effect
+        function createConfetti() {
+            const colors = ['#2D6A4F', '#40916C', '#74C69D', '#D8F3DC', '#E9C46A'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+        
+        // Funções de Navegação
+        function showNotification() {
+            alert('🔔 Notificações:\n\n• Sua coleta foi confirmada para amanhã!\n• Você subiu de nível: Guardião Verde 🌿\n• Novo parceiro: Ganhe 2x pontos na Amazon esta semana');
+        }
+        
+        function showDetails(type) {
+            const messages = {
+                co2: '🌱 Impacto Ambiental\n\nVocê já evitou a emissão de 127 kg de CO2!\n\nIsso equivale a:\n• 638 km rodados de carro\n• 5.168 horas de lâmpada ligada\n• 21 árvores absorvendo CO2 por um dia',
+                embalagens: '📦 Economia Circular\n\n43 embalagens reutilizadas!\n\nImpacto:\n• 15 kg de papel reciclado\n• Economia de R$ 86,00 para pequenos lojistas\n• 0 embalagens em aterros sanitários',
+                pontos: '💰 Créditos Verdes\n\nSaldo atual: 2.450 pontos\n\nPróximas metas:\n• 3.000 pts → EcoBag exclusiva\n• 5.000 pts → Desconto Uber\n• 10.000 pts → Dia de campo ecológico',
+                arvores: '🌳 Compensação Ambiental\n\nSeu impacto = 8 árvores!\n\nVocê está ajudando a:\n• Absorver CO2 da atmosfera\n• Preservar a biodiversidade\n• Manter nascentes de água'
+            };
+            alert(messages[type]);
+        }
+        
+        function showService(service) {
+            const messages = {
+                rastrear: '🗺️ Rastreamento em Tempo Real\n\nSeu coletor está a 5 minutos!\n\n📍 Origem: Centro de Triagem Pinheiros\n📍 Destino: Sua localização\n⏰ Previsão: 14:35\n\nVeículo: EcoVan #042 (Elétrica)',
+                historico: '📊 Histórico Completo\n\n2026:\n• Março: 5 coletas (1.250 pts)\n• Fevereiro: 8 coletas (2.100 pts)\n• Janeiro: 3 coletas (890 pts)\n\nTotal acumulado: 4.240 pts',
+                recompensas: '🎁 Loja de Recompensas\n\nCategorias disponíveis:\n• 🛍️ Descontos em lojas\n• 🌱 Doações ambientais\n• 🎟️ Experiências sustentáveis\n• 📦 Produtos eco-friendly\n\nSaldo: 2.450 pts',
+                parceiros: '🤝 Nossos Parceiros\n\n• Mercado Livre\n• Amazon Brasil\n• Magalu\n• Americanas\n• Shopee\n\nGanhe pontos extras comprando nos parceiros!',
+                educacao: '📚 Centro de Educação\n\nCursos disponíveis:\n• Economia Circular 101\n• Descarte correto de eletrônicos\n• Compostagem doméstica\n• Minimalismo sustentável\n\n+50 pts por curso concluído!',
+                suporte: '💬 Central de Ajuda\n\nOpções de contato:\n• Chat ao vivo (24h)\n• WhatsApp: (11) 99999-9999\n• Email: ajuda@ecoloop.com.br\n• FAQ interativo\n\nTempo médio de resposta: 2 min'
+            };
+            alert(messages[service]);
+        }
+        
+        function showMap() {
+            alert('🗺️ Mapa de Calor de Impacto\n\nVisualização em desenvolvimento!\n\nEm breve você poderá ver:\n• Pontos de coleta próximos\n• Áreas de maior impacto ambiental\n• Rotas otimizadas de coleta\n• Comunidades sustentáveis');
+        }
+        
+        function showRewards() {
+            alert('🏆 Suas Conquistas\n\n🥇 Guardião Verde (Nível 3)\n🥈 Reciclador Ouro\n🥉 Parceiro da Natureza\n\nPróximas conquistas:\n• Mestre da Economia Circular\n• Embaixador Sustentável\n• Lenda Verde\n\nContinue coletando para desbloquear!');
+        }
+        
+        function showProfile() {
+            alert('👤 Seu Perfil\n\nNome: João Silva\nNível: Guardião Verde 🌿\nMembro desde: Jan/2025\n\nEstatísticas:\n• 127 kg CO₂ evitado\n• 43 embalagens reutilizadas\n• 16 coletas realizadas\n• 2.450 pontos acumulados\n\nConfigurações:\n• Editar perfil\n• Endereços salvos\n• Notificações\n• Privacidade');
+        }
+        
+        function redeemReward(reward) {
+            if (reward === 'desconto') {
+                if (confirm('🎫 Resgatar: R$ 20 OFF Mercado Livre\n\nCusto: 1.000 pontos\nSeu saldo após resgate: 1.450 pontos\n\nDeseja confirmar?')) {
+                    createConfetti();
+                    alert('✅ Resgate realizado!\n\nO cupom foi enviado para seu email.\nCódigo: ECO20-ML-789456\nVálido por 30 dias.');
+                }
+            } else if (reward === 'arvore') {
+                if (confirm('🌳 Plantar uma Árvore\n\nCusto: 2.000 pontos\nSeu saldo após resgate: 450 pontos\n\nA árvore será plantada no Projeto de Reflorestamento Amazonia Legal.\n\nDeseja confirmar?')) {
+                    createConfetti();
+                    alert('✅ Ótima escolha!\n\nVocê acaba de contribuir com o reflorestamento!\nCertificado de plantio será enviado em até 48h.\n\n🌳 Árvore #ECO-2026-0847');
+                }
+            }
+        }
+        
+        // Fechar modal ao clicar fora
+        document.getElementById('scheduleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeScheduleModal();
+            }
+        });
+    </script>
+</body>
+</html>
